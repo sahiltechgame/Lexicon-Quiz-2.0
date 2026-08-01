@@ -144,11 +144,32 @@
         @keyframes spin { to { transform: rotate(360deg); } }
         @keyframes pulse-green { 0% { transform: scale(1); } 70% { transform: scale(1.05); } 100% { transform: scale(1); } }
         @keyframes shake { 0%, 100% { transform: translateX(0); } 10%, 50%, 90% { transform: translateX(-5px); } 30%, 70% { transform: translateX(5px); } }
+        html,
+body{
+    overflow-y:auto;
+    scroll-behavior:smooth;
+}
+
+#quiz-screen{
+    overflow-y:auto;
+    scrollbar-width:thin;
+}
+
+#achievements-list,
+#store-items-list{
+    overflow-y:auto;
+    max-height:70vh;
+}
+
+#explanation-box{
+    overflow:hidden;
+}
     </style>
 </head>
-<body class="theme-lexicon overflow-hidden h-screen flex items-center justify-center p-2 sm:p-4">
+<body class="theme-lexicon min-h-screen overflow-y-auto flex items-center justify-center p-2 sm:p-4"></body>
 
-    <div id="app-container" class="w-full h-full max-w-7xl mx-auto flex flex-col items-center justify-center">
+    <div id="app-container"
+class="w-full min-h-screen max-w-7xl mx-auto flex flex-col">
 
         <!-- Start Screen -->
         <div id="start-screen" class="text-center">
@@ -307,7 +328,8 @@
         </div>
 
         <!-- Quiz Screen -->
-        <div id="quiz-screen" class="hidden w-full h-full flex flex-col justify-between p-4 md:p-8 bg-black bg-opacity-30 rounded-2xl shadow-2xl backdrop-blur-sm border border-gray-700">
+       <div id="quiz-screen"
+class="hidden w-full min-h-screen flex flex-col p-4 md:p-8 bg-black bg-opacity-30 rounded-2xl shadow-2xl backdrop-blur-sm border border-gray-700 overflow-y-auto">
              <!-- Quiz Screen content remains unchanged -->
              <div class="flex justify-between items-center mb-2">
                  <div class="w-28">
@@ -480,7 +502,7 @@
         // -----------------------------------------------------------------
         // The API key is an empty string. The Canvas environment will securely
         // inject the necessary key at runtime. Do not paste any key here.
-        const apiKey = "";
+        const apiKey = "AQ.Ab8RN6ID4VehWOa5xjX3tm7dEdOgLQTSG0URQj3sKj-2QFYlGg";
         // -----------------------------------------------------------------
 
 
@@ -915,7 +937,7 @@
          async function generateGeminiText(prompt, isJson = false) {
              // API key check removed. The empty string is valid.
              
-             const model = 'gemini-2.5-flash-preview-09-2025'; // Updated model
+             const model = 'gemini-3.5-flash'; // Updated model
              const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
 
              console.log("Sending prompt to Gemini:", prompt); // Log the prompt
@@ -1041,7 +1063,7 @@
                   // Add safety settings if needed
             };
 
-            const model = 'gemini-2.5-flash-preview-09-2025'; // Updated model
+            const model = 'gemini-3.5-flash'; // Updated model
             const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
             console.log("Sending quiz generation prompt:", prompt); // Log prompt
 
@@ -1175,7 +1197,7 @@
                   // Add safety settings if needed
             };
 
-            const model = 'gemini-2.5-flash-preview-09-2025'; // Updated model
+            const model = 'gemini-3.5-flash'; // Updated model
             const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
              console.log("Sending single question prompt:", prompt); // Log prompt
 
